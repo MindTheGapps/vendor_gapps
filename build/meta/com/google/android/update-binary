@@ -120,6 +120,11 @@ ui_print "**********************"
 ui_print "MindTheGapps installer"
 ui_print "**********************"
 
+if ! unzip -t "$ZIP"; then
+  ui_print "Package is corrupted! Aborting"
+  exit 1
+fi
+
 ui_print "Extracting files"
 TMP=/tmp
 cd "$TMP"
