@@ -52,7 +52,10 @@ error_mounting() {
 }
 
 get_block_for_mount_point() {
-  grep -v "^#" /etc/recovery.fstab | grep "[[:blank:]]$1[[:blank:]]" | tail -n1 | tr -s [:blank:] ' ' | cut -d' ' -f1
+  local entry=$(grep -v "^#" /etc/recovery.fstab | grep "[[:blank:]]$1[[:blank:]]" | tail -n1 | tr -s '[:blank:]' ' ' | cut -d' ' -f1)
+  # TWRP-style fstab: <mount point> <fs type> <device> [flags]
+  [ -z "$entry" ] && entry=$(grep -v "^#" /etc/recovery.fstab | grep "^$1[[:blank:]]" | tail -n1 | tr -s '[:blank:]' ' ' | cut -d' ' -f3)
+  echo "$entry"
 }
 
 find_block() {
